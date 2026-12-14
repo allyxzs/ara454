@@ -1,0 +1,16 @@
+# A mesma lojinha com as defesas certas. É texto: NÃO execute.
+# Rode: ./bin/ara454 scan exemplo/loja_segura.txt
+import re
+from markupsafe import escape
+from werkzeug.utils import secure_filename
+
+def produto():
+    nome = request.args.get("nome", "")
+    if not re.fullmatch(r"[A-Za-z ]+", nome):
+        raise ValueError("nome inválido")
+    linhas = db.execute("SELECT * FROM produtos WHERE nome = ?", (nome,))
+    return escape(nome)
+
+def baixar():
+    arquivo = secure_filename(request.args.get("arquivo", ""))
+    return send_file(os.path.join("uploads", arquivo))

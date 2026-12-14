@@ -1,0 +1,17 @@
+# Amostra propositalmente vulnerável para peneirar. É texto: NÃO execute.
+# Rode: ./bin/ara454 scan exemplo/loja_vulneravel.txt
+from flask import request, send_file
+import sqlite3
+
+def produto():
+    nome = request.args.get("nome")
+    db = sqlite3.connect("loja.db")
+    linhas = db.execute("SELECT * FROM produtos WHERE nome = '" + nome + "'").fetchall()
+    return "<h1>" + nome + "</h1>"
+
+def baixar():
+    arquivo = request.args.get("arquivo")
+    return send_file("uploads/" + arquivo)
+
+def limpar(texto):
+    return texto.replace("'", "")
